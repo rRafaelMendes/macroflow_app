@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Macroflow: consulta nutricional TACO, planos alimentares e registro de consumo real.">
+    <link rel="stylesheet" href="/css/taco-calculator.css">
+    <title>Macroflow | Planejamento e Consumo Nutricional</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <h1>Macroflow</h1>
+          <span class="subtitle">TACO / NEPA-Unicamp</span>
+        </div>
+        <div id="session-bar" class="session-bar" hidden>
+          <span id="session-email" class="session-email"></span>
+          <button id="logout-btn" type="button" class="btn-secondary">Sair</button>
+          <button id="delete-account-btn" type="button" class="btn-danger btn-sm">Excluir conta</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <p id="global-status" class="status-banner" role="status" aria-live="polite" hidden></p>
+
+      <section id="auth-panel" class="panel auth-panel" aria-labelledby="auth-heading">
+        <h2 id="auth-heading">Acesse sua conta</h2>
+        <p class="muted">Entre ou crie uma conta individual para gerenciar planos alimentares e registrar seu consumo diário.</p>
+        <div class="auth-grid">
+          <form id="login-form" class="card-sub">
+            <h3>Entrar</h3>
+            <label for="login-email">E-mail</label>
+            <input id="login-email" type="email" autocomplete="email" required placeholder="voce@exemplo.com">
+            <label for="login-password">Senha</label>
+            <input id="login-password" type="password" autocomplete="current-password" required minlength="12" maxlength="128" placeholder="Mínimo 12 caracteres">
+            <button type="submit" class="btn-primary">Entrar</button>
+          </form>
+
+          <form id="register-form" class="card-sub">
+            <h3>Criar conta</h3>
+            <label for="register-email">E-mail</label>
+            <input id="register-email" type="email" autocomplete="email" required placeholder="voce@exemplo.com">
+            <label for="register-password">Senha (12 a 128 caracteres)</label>
+            <input id="register-password" type="password" autocomplete="new-password" required minlength="12" maxlength="128" placeholder="Mínimo 12 caracteres">
+            <button type="submit" class="btn-secondary">Cadastrar</button>
+          </form>
+        </div>
+      </section>
+
+      <nav id="app-tabs" class="tabs" aria-label="Seções do aplicativo">
+        <button type="button" class="tab-btn is-active" data-tab="taco">Consulta TACO</button>
+        <button type="button" class="tab-btn tab-plan" data-tab="plans" data-requires-auth="true">Plano Alimentar</button>
+        <button type="button" class="tab-btn tab-consumption" data-tab="consumption" data-requires-auth="true">Consumo Real</button>
+      </nav>
+
+      <!-- TAB 1: CONSULTA TACO -->
+      <section id="tab-taco" class="tab-content" aria-labelledby="search-heading">
+        <div class="panel">
+          <h2 id="search-heading">Consultar alimento na TACO</h2>
+          <label for="food-search">Buscar alimento (597 itens)</label>
+          <input id="food-search" type="search" autocomplete="off" placeholder="Ex.: feijão carioca, arroz integral">
+          <p id="status-message" role="status" aria-live="polite">Carregando alimentos...</p>
+          <ul id="food-results" aria-label="Resultados da busca"></ul>
+        </div>
+
+        <div id="selected-food" class="panel" aria-labelledby="selected-name" hidden>
+          <h2 id="selected-name"></h2>
+          <p id="selected-category" class="muted"></p>
+          <label for="grams">Quantidade em gramas (g)</label>
+          <input id="grams" type="number" min="0.001" step="0.001" value="100" inputmode="decimal">
+          <ul id="nutrition-values" aria-live="polite"></ul>
+        </div>
+      </section>
+
+      <!-- TAB 2: PLANO ALIMENTAR -->
+      <section id="tab-plans" class="tab-content theme-plan" hidden aria-labelledby="plans-heading">
+        <div class="panel panel-plan">
+          <div class="section-header">
+            <div>
+              <span class="badge badge-plan">Plano Alimentar (Prescrição)</span>
+              <h2 id="plans-heading">Meus planos alimentares</h2>
+            </div>
+          </div>
+
+          <form id="create-plan-form" class="inline-form">
+            <label for="new-plan-name" class="sr-only">Nome do novo plano</label>
+            <input id="new-plan-name" type="text" required maxlength="160" placeholder="Nome do plano (ex.: Dieta Semanal)">
+            <button type="submit" class="btn-plan">Criar plano</button>
+          </form>
+
+          <div id="plans-list" class="stack"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: CONSUMO REAL -->
+      <section id="tab-consumption" class="tab-content theme-consumption" hidden aria-labelledby="consumption-heading">
+        <div class="panel panel-consumption">
+          <div class="section-header">
+            <div>
+              <span class="badge badge-consumption">Consumo Real (Diário)</span>
+              <h2 id="consumption-heading">Registro de consumo por data</h2>
+            </div>
+            <div class="date-picker-group">
+              <label for="consumption-date">Data</label>
+              <input id="consumption-date" type="date">
+            </div>
+          </div>
+          <p class="muted">Alterar ou excluir o plano alimentar não modifica os registros históricos de consumo.</p>
+
+          <div id="daily-totals-card" class="totals-card totals-consumption"></div>
+
+          <form id="create-consumption-form" class="inline-form">
+            <label for="new-consumption-meal" class="sr-only">Nome da refeição consumida</label>
+            <input id="new-consumption-meal" type="text" required maxlength="120" placeholder="Refeição (ex.: Café da manhã, Almoço)">
+            <button type="submit" class="btn-consumption">Registrar refeição</button>
+          </form>
+
+          <div id="consumption-list" class="stack"></div>
+        </div>
+      </section>
+
+      <footer>Fonte nutricional: TACO, 4ª edição, NEPA/Unicamp (via brolesi/taco). Valores de referência por 100 g; nutrientes ausentes exibidos como N/D.</footer>
+    </main>
+    <script src="/js/taco-calculator.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,433 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #1f2a24;
+  background: #f3f6f1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.topbar {
+  background: #ffffff;
+  border-bottom: 1px solid #d6dfd3;
+}
+
+.topbar-inner {
+  width: min(100% - 32px, 960px);
+  margin: 0 auto;
+  padding: 14px 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.subtitle {
+  color: #56665a;
+  font-size: 0.85rem;
+}
+
+.session-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.session-email {
+  font-size: 0.9rem;
+  color: #3a4c40;
+  font-weight: 600;
+}
+
+main {
+  width: min(100% - 32px, 960px);
+  margin: 24px auto 48px;
+}
+
+h2, h3, h4 {
+  margin-top: 0;
+  line-height: 1.25;
+}
+
+.muted {
+  color: #56665a;
+  font-size: 0.92rem;
+}
+
+.status-banner {
+  padding: 12px 14px;
+  border-radius: 6px;
+  border: 1px solid #b7d3be;
+  background: #eaf5ec;
+  color: #1d4d2c;
+  margin-bottom: 16px;
+}
+
+.status-banner.is-error {
+  border-color: #e4b4b4;
+  background: #fdf0f0;
+  color: #7f1d1d;
+}
+
+.panel {
+  margin-top: 16px;
+  padding: 20px;
+  border: 1px solid #d6dfd3;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.panel-plan {
+  border-top: 4px solid #2d6a4f;
+}
+
+.panel-consumption {
+  border-top: 4px solid #b45309;
+}
+
+.auth-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.card-sub {
+  padding: 16px;
+  border: 1px solid #e1e8df;
+  border-radius: 6px;
+  background: #fbfcfa;
+  display: grid;
+  gap: 10px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.tab-btn {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid #c5d1c2;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #202b25;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab-btn.is-active {
+  background: #202b25;
+  border-color: #202b25;
+  color: #ffffff;
+}
+
+.tab-btn.tab-plan.is-active {
+  background: #2d6a4f;
+  border-color: #2d6a4f;
+}
+
+.tab-btn.tab-consumption.is-active {
+  background: #b45309;
+  border-color: #b45309;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+input, select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #aebcaf;
+  border-radius: 4px;
+  font: inherit;
+  background: #fff;
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 3px solid #6da67a;
+  outline-offset: 2px;
+}
+
+button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: #202b25;
+  color: #fff;
+}
+
+.btn-plan {
+  background: #2d6a4f;
+  color: #fff;
+}
+
+.btn-consumption {
+  background: #b45309;
+  color: #fff;
+}
+
+.btn-secondary {
+  background: #eef2ec;
+  border-color: #c5d1c2;
+  color: #202b25;
+}
+
+.btn-danger {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.badge-plan {
+  background: #e6f4ea;
+  color: #1e4620;
+}
+
+.badge-consumption {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.date-picker-group {
+  min-width: 170px;
+}
+
+.inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.inline-form input,
+.inline-form select {
+  flex: 1 1 200px;
+}
+
+.inline-form .qty-input {
+  flex: 0 1 120px;
+}
+
+.stack {
+  display: grid;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.entity-card {
+  border: 1px solid #d6dfd3;
+  border-radius: 6px;
+  padding: 16px;
+  background: #fbfcfa;
+}
+
+.entity-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.entity-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.meal-card {
+  border: 1px solid #e1e8df;
+  border-radius: 6px;
+  padding: 12px;
+  background: #fff;
+  margin-top: 10px;
+}
+
+.totals-card {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  padding: 12px;
+  border-radius: 6px;
+  margin: 10px 0;
+  background: #f1f7f0;
+  border: 1px solid #d6dfd3;
+}
+
+.totals-consumption {
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+
+.total-metric span {
+  display: block;
+  font-size: 0.78rem;
+  color: #56665a;
+}
+
+.total-metric strong {
+  font-size: 1rem;
+}
+
+.food-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 0.9rem;
+}
+
+.food-table th,
+.food-table td {
+  text-align: left;
+  padding: 8px 6px;
+  border-bottom: 1px solid #e7ece5;
+  vertical-align: middle;
+}
+
+.qty-inline {
+  width: 88px;
+  min-height: 36px;
+  padding: 4px 8px;
+}
+
+#status-message {
+  min-height: 24px;
+  color: #4a5d50;
+}
+
+#food-results {
+  display: grid;
+  gap: 6px;
+  max-height: 320px;
+  margin: 12px 0 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+#food-results button {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d6dfd3;
+  border-radius: 4px;
+  background: #fbfcfa;
+  color: inherit;
+  text-align: left;
+}
+
+#food-results button:hover {
+  border-color: #527d5b;
+  background: #f1f7f0;
+}
+
+#nutrition-values {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#nutrition-values li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid #e4e9e2;
+  padding-bottom: 8px;
+}
+
+footer {
+  margin-top: 28px;
+  color: #56665a;
+  font-size: 0.88rem;
+}
+
+@media (max-width: 640px) {
+  .food-table thead {
+    display: none;
+  }
+
+  .food-table tr {
+    display: grid;
+    gap: 4px;
+    padding: 10px 0;
+    border-bottom: 1px solid #d6dfd3;
+  }
+
+  .food-table td {
+    border: none;
+    padding: 2px 0;
+  }
+}

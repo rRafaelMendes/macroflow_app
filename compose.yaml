@@ -1,0 +1,20 @@
+services:
+  database:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: ${DATABASE_NAME:-macroflow}
+      POSTGRES_USER: ${DATABASE_USER:-macroflow}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:?Defina DATABASE_PASSWORD no ambiente ou em .env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - macroflow-postgres:/var/lib/postgresql/data
+      - ./database/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  macroflow-postgres:
