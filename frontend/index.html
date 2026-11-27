@@ -3,126 +3,175 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Macroflow: consulta nutricional TACO, planos alimentares e registro de consumo real.">
+    <meta name="description" content="Macroflow: consulta nutricional TACO, planos alimentares e diário de consumo.">
     <link rel="stylesheet" href="/css/taco-calculator.css">
-    <title>Macroflow | Planejamento e Consumo Nutricional</title>
+    <title>Macroflow | Consulta TACO</title>
   </head>
-  <body>
-    <header class="topbar">
-      <div class="topbar-inner">
-        <div class="brand">
-          <h1>Macroflow</h1>
-          <span class="subtitle">TACO / NEPA-Unicamp</span>
+  <body class="is-anonymous">
+    <div class="app-shell">
+      <aside class="sidebar" id="app-navigation">
+        <a class="brand" href="#tab-diary" aria-label="Macroflow, início" data-tab-link="diary">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+          <span class="brand-name">Macroflow</span>
+        </a>
+        <nav id="app-tabs" class="tabs" role="tablist" aria-label="Seções do aplicativo" aria-orientation="vertical">
+          <button id="tab-button-diary" type="button" role="tab" aria-selected="false" aria-controls="tab-diary" tabindex="-1" class="tab-btn" data-tab="diary" data-requires-auth="true" hidden>
+            <span class="nav-icon" aria-hidden="true">▤</span><span>Diário alimentar</span>
+          </button>
+          <button id="tab-button-consumption" type="button" role="tab" aria-selected="false" aria-controls="tab-consumption" tabindex="-1" class="tab-btn tab-consumption" data-tab="consumption" data-requires-auth="true" hidden>
+            <span class="nav-icon" aria-hidden="true">◷</span><span>Consumo por data</span>
+          </button>
+          <button id="tab-button-plans" type="button" role="tab" aria-selected="false" aria-controls="tab-plans" tabindex="-1" class="tab-btn tab-plan" data-tab="plans" data-requires-auth="true" hidden>
+            <span class="nav-icon" aria-hidden="true">▱</span><span>Plano alimentar</span>
+          </button>
+          <button id="tab-button-taco" type="button" role="tab" aria-selected="true" aria-controls="tab-taco" tabindex="0" class="tab-btn is-active" data-tab="taco">
+            <span class="nav-icon" aria-hidden="true">⌕</span><span>Consulta TACO</span>
+          </button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="sidebar-promo" aria-label="Informação sobre dados nutricionais">
+            <span class="promo-symbol" aria-hidden="true">✳</span>
+            <p>Seus registros alimentares em um só lugar.</p>
+            <small>Dados nutricionais da TACO</small>
+          </div>
+          <button id="logout-btn" type="button" class="sidebar-logout" hidden><span aria-hidden="true">↪</span> Sair da conta</button>
         </div>
-        <div id="session-bar" class="session-bar" hidden>
-          <span id="session-email" class="session-email"></span>
-          <button id="logout-btn" type="button" class="btn-secondary">Sair</button>
-          <button id="delete-account-btn" type="button" class="btn-danger btn-sm">Excluir conta</button>
-        </div>
+      </aside>
+      <button id="nav-scrim" class="nav-scrim" type="button" aria-label="Fechar navegação" hidden></button>
+
+      <div class="app-main">
+        <header class="topbar">
+          <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Abrir navegação" aria-expanded="false" aria-controls="app-navigation">
+            <span></span><span></span><span></span>
+          </button>
+          <h1 id="page-title">Consulta TACO</h1>
+          <div id="session-bar" class="session-bar" hidden>
+            <span class="profile-avatar" aria-hidden="true">M</span>
+            <span id="session-email" class="session-email"></span>
+            <button id="delete-account-btn" type="button" class="account-menu-btn">Excluir conta</button>
+          </div>
+        </header>
+
+        <main>
+          <p id="global-status" class="status-banner" role="status" aria-live="polite"></p>
+
+          <section id="auth-panel" class="panel auth-panel" aria-labelledby="auth-heading">
+            <h2 id="auth-heading">Acesse sua conta</h2>
+            <p class="muted">Entre ou crie uma conta individual para gerenciar planos alimentares e registrar seu consumo diário.</p>
+            <div class="auth-grid">
+              <form id="login-form" class="card-sub">
+                <h3>Entrar</h3>
+                <label for="login-email">E-mail</label>
+                <input id="login-email" name="email" type="email" autocomplete="email" required placeholder="voce@exemplo.com">
+                <label for="login-password">Senha</label>
+                <small id="login-password-hint">Use de 12 a 128 caracteres.</small>
+                <input id="login-password" name="password" type="password" autocomplete="current-password" aria-describedby="login-password-hint" required minlength="12" maxlength="128">
+                <button type="submit" class="btn-primary">Entrar</button>
+              </form>
+              <form id="register-form" class="card-sub">
+                <h3>Criar conta</h3>
+                <label for="register-email">E-mail</label>
+                <input id="register-email" name="email" type="email" autocomplete="email" required placeholder="voce@exemplo.com">
+                <label for="register-password">Senha</label>
+                <small id="register-password-hint">Use de 12 a 128 caracteres.</small>
+                <input id="register-password" name="password" type="password" autocomplete="new-password" aria-describedby="register-password-hint" required minlength="12" maxlength="128">
+                <button type="submit" class="btn-secondary">Cadastrar</button>
+              </form>
+            </div>
+          </section>
+
+          <section id="tab-diary" class="tab-content diary-page" role="tabpanel" tabindex="0" hidden aria-labelledby="tab-button-diary">
+            <section class="diary-summary" aria-label="Resumo nutricional do período">
+              <article class="summary-card summary-calories"><span class="summary-icon" aria-hidden="true">♨</span><div><span class="summary-label">Calorias totais</span><strong id="diary-total-calories">—</strong><small id="diary-change-calories">No período selecionado</small></div></article>
+              <article class="summary-card summary-carbs"><span class="summary-icon" aria-hidden="true">◈</span><div><span class="summary-label">Carboidratos</span><strong id="diary-total-carbs">—</strong><small id="diary-change-carbs">No período selecionado</small></div></article>
+              <article class="summary-card summary-protein"><span class="summary-icon" aria-hidden="true">⬡</span><div><span class="summary-label">Proteínas</span><strong id="diary-total-protein">—</strong><small id="diary-change-protein">No período selecionado</small></div></article>
+              <article class="summary-card summary-fats"><span class="summary-icon" aria-hidden="true">◉</span><div><span class="summary-label">Gorduras</span><strong id="diary-total-fats">—</strong><small id="diary-change-fats">No período selecionado</small></div></article>
+            </section>
+
+            <section id="diary-panel" class="diary-panel" aria-labelledby="diary-table-title">
+              <h2 id="diary-table-title" class="sr-only">Refeições registradas</h2>
+              <div class="diary-toolbar">
+                <div class="diary-search-controls">
+                  <label class="search-field"><span class="sr-only">Buscar alimento ou refeição</span><span aria-hidden="true">⌕</span><input id="diary-search" type="search" placeholder="Buscar alimento ou refeição" autocomplete="off"></label>
+                  <label class="filter-field"><span class="sr-only">Filtrar refeição</span><select id="diary-category-filter" aria-label="Filtrar por refeição"><option value="">Todas as refeições</option></select></label>
+                </div>
+                <div class="diary-actions">
+                  <label class="period-field"><span class="sr-only">Período do diário</span><select id="diary-period" aria-label="Período do diário"><option value="this-week">Esta semana</option><option value="last-7-days">Últimos 7 dias</option><option value="all">Todo o período</option></select></label>
+                  <button id="diary-add-btn" type="button" class="btn-add"><span aria-hidden="true">＋</span> Adicionar</button>
+                </div>
+              </div>
+
+              <p id="diary-loading" class="diary-state" role="status" aria-live="polite" hidden>Carregando o diário alimentar…</p>
+              <div id="diary-error" class="diary-state diary-error" role="alert" hidden>
+                <p id="diary-error-message">Não foi possível carregar o diário alimentar.</p>
+                <button id="diary-retry-btn" type="button" class="btn-secondary btn-sm">Tentar novamente</button>
+              </div>
+              <div class="diary-table-scroll" tabindex="0" aria-label="Tabela de refeições; role para ver todas as colunas">
+                <table class="diary-table">
+                  <thead>
+                    <tr><th scope="col" rowspan="2" class="selection-col"><input id="diary-select-page" class="diary-checkbox" type="checkbox" aria-label="Selecionar todos os alimentos desta página"></th><th scope="col" rowspan="2">Data</th><th scope="col" rowspan="2">Refeição</th><th scope="col" rowspan="2">Alimento</th><th scope="col" rowspan="2">Quantidade</th><th scope="col" rowspan="2">Calorias</th><th scope="colgroup" colspan="3" class="macro-heading">Macronutrientes</th></tr>
+                    <tr class="subhead"><th scope="col">Carboidratos</th><th scope="col">Proteínas</th><th scope="col">Gorduras</th></tr>
+                  </thead>
+                  <tbody id="diary-table-body"></tbody>
+                </table>
+              </div>
+              <p id="diary-empty" class="diary-empty" role="status" aria-live="polite" hidden></p>
+              <div class="diary-pagination" hidden>
+                <span id="diary-result-count" class="result-count" role="status" aria-live="polite"></span>
+                <div class="pagination-controls">
+                  <label for="diary-page-size" class="sr-only">Itens por página</label>
+                  <select id="diary-page-size" aria-label="Itens por página"><option value="12">12 por página</option><option value="24">24 por página</option><option value="48">48 por página</option></select>
+                  <button id="diary-prev-page" type="button" class="page-button" aria-label="Página anterior">‹</button>
+                  <span id="diary-page-indicator" aria-live="polite"></span>
+                  <button id="diary-next-page" type="button" class="page-button" aria-label="Próxima página">›</button>
+                </div>
+              </div>
+            </section>
+          </section>
+
+          <section id="tab-taco" class="tab-content" role="tabpanel" tabindex="0" aria-labelledby="tab-button-taco">
+            <div class="panel">
+              <h2 id="search-heading">Consultar alimento na TACO</h2>
+              <label for="food-search">Buscar alimento (597 itens)</label>
+              <input id="food-search" name="foodSearch" type="search" autocomplete="off" placeholder="Ex.: feijão carioca, arroz integral">
+              <button id="clear-search-btn" type="button" class="btn-secondary btn-sm" hidden>Limpar busca</button>
+              <p id="status-message" role="status">Carregando alimentos...</p>
+              <ul id="food-results" aria-label="Resultados da busca"></ul>
+            </div>
+            <div id="selected-food" class="panel" aria-labelledby="selected-name" hidden>
+              <h2 id="selected-name"></h2><p id="selected-category" class="muted"></p>
+              <label for="grams">Quantidade em gramas (g)</label>
+              <input id="grams" name="grams" type="number" min="0.001" step="0.001" value="100" inputmode="decimal">
+              <ul id="nutrition-values" aria-live="polite"></ul>
+            </div>
+          </section>
+
+          <section id="tab-plans" class="tab-content theme-plan" role="tabpanel" tabindex="0" hidden aria-labelledby="tab-button-plans">
+            <div class="panel panel-plan"><div class="section-header"><div><span class="badge badge-plan">Plano alimentar (prescrição)</span><h2 id="plans-heading">Meus planos alimentares</h2></div></div>
+              <form id="create-plan-form" class="inline-form"><label for="new-plan-name" class="sr-only">Nome do novo plano</label><input id="new-plan-name" name="planName" type="text" required maxlength="160" placeholder="Nome do plano (ex.: Dieta Semanal)"><button type="submit" class="btn-plan">Criar plano</button></form>
+              <div id="plans-list" class="stack"></div>
+            </div>
+          </section>
+
+          <section id="tab-consumption" class="tab-content theme-consumption" role="tabpanel" tabindex="0" hidden aria-labelledby="tab-button-consumption">
+            <div class="panel panel-consumption"><div class="section-header"><div><span class="badge badge-consumption">Consumo real</span><h2 id="consumption-heading">Registro de consumo por data</h2></div><div class="date-picker-group"><label for="consumption-date">Data</label><input id="consumption-date" name="consumedOn" type="date"></div></div>
+              <p class="muted">Alterar ou excluir o plano alimentar não modifica os registros históricos de consumo.</p>
+              <div id="daily-totals-card" class="totals-card totals-consumption"></div>
+              <form id="create-consumption-form" class="inline-form"><label for="new-consumption-meal" class="sr-only">Nome da refeição consumida</label><input id="new-consumption-meal" name="mealName" type="text" required maxlength="120" placeholder="Refeição (ex.: Café da manhã, Almoço)"><button type="submit" class="btn-consumption">Registrar refeição</button></form>
+              <div id="consumption-list" class="stack"></div>
+            </div>
+          </section>
+
+          <footer>Fonte nutricional: TACO, 4ª edição, NEPA/Unicamp (via brolesi/taco). Valores de referência por 100 g; nutrientes ausentes exibidos como N/D.</footer>
+        </main>
       </div>
-    </header>
-
-    <main>
-      <p id="global-status" class="status-banner" role="status" aria-live="polite" hidden></p>
-
-      <section id="auth-panel" class="panel auth-panel" aria-labelledby="auth-heading">
-        <h2 id="auth-heading">Acesse sua conta</h2>
-        <p class="muted">Entre ou crie uma conta individual para gerenciar planos alimentares e registrar seu consumo diário.</p>
-        <div class="auth-grid">
-          <form id="login-form" class="card-sub">
-            <h3>Entrar</h3>
-            <label for="login-email">E-mail</label>
-            <input id="login-email" type="email" autocomplete="email" required placeholder="voce@exemplo.com">
-            <label for="login-password">Senha</label>
-            <input id="login-password" type="password" autocomplete="current-password" required minlength="12" maxlength="128" placeholder="Mínimo 12 caracteres">
-            <button type="submit" class="btn-primary">Entrar</button>
-          </form>
-
-          <form id="register-form" class="card-sub">
-            <h3>Criar conta</h3>
-            <label for="register-email">E-mail</label>
-            <input id="register-email" type="email" autocomplete="email" required placeholder="voce@exemplo.com">
-            <label for="register-password">Senha (12 a 128 caracteres)</label>
-            <input id="register-password" type="password" autocomplete="new-password" required minlength="12" maxlength="128" placeholder="Mínimo 12 caracteres">
-            <button type="submit" class="btn-secondary">Cadastrar</button>
-          </form>
-        </div>
-      </section>
-
-      <nav id="app-tabs" class="tabs" aria-label="Seções do aplicativo">
-        <button type="button" class="tab-btn is-active" data-tab="taco">Consulta TACO</button>
-        <button type="button" class="tab-btn tab-plan" data-tab="plans" data-requires-auth="true">Plano Alimentar</button>
-        <button type="button" class="tab-btn tab-consumption" data-tab="consumption" data-requires-auth="true">Consumo Real</button>
-      </nav>
-
-      <!-- TAB 1: CONSULTA TACO -->
-      <section id="tab-taco" class="tab-content" aria-labelledby="search-heading">
-        <div class="panel">
-          <h2 id="search-heading">Consultar alimento na TACO</h2>
-          <label for="food-search">Buscar alimento (597 itens)</label>
-          <input id="food-search" type="search" autocomplete="off" placeholder="Ex.: feijão carioca, arroz integral">
-          <p id="status-message" role="status" aria-live="polite">Carregando alimentos...</p>
-          <ul id="food-results" aria-label="Resultados da busca"></ul>
-        </div>
-
-        <div id="selected-food" class="panel" aria-labelledby="selected-name" hidden>
-          <h2 id="selected-name"></h2>
-          <p id="selected-category" class="muted"></p>
-          <label for="grams">Quantidade em gramas (g)</label>
-          <input id="grams" type="number" min="0.001" step="0.001" value="100" inputmode="decimal">
-          <ul id="nutrition-values" aria-live="polite"></ul>
-        </div>
-      </section>
-
-      <!-- TAB 2: PLANO ALIMENTAR -->
-      <section id="tab-plans" class="tab-content theme-plan" hidden aria-labelledby="plans-heading">
-        <div class="panel panel-plan">
-          <div class="section-header">
-            <div>
-              <span class="badge badge-plan">Plano Alimentar (Prescrição)</span>
-              <h2 id="plans-heading">Meus planos alimentares</h2>
-            </div>
-          </div>
-
-          <form id="create-plan-form" class="inline-form">
-            <label for="new-plan-name" class="sr-only">Nome do novo plano</label>
-            <input id="new-plan-name" type="text" required maxlength="160" placeholder="Nome do plano (ex.: Dieta Semanal)">
-            <button type="submit" class="btn-plan">Criar plano</button>
-          </form>
-
-          <div id="plans-list" class="stack"></div>
-        </div>
-      </section>
-
-      <!-- TAB 3: CONSUMO REAL -->
-      <section id="tab-consumption" class="tab-content theme-consumption" hidden aria-labelledby="consumption-heading">
-        <div class="panel panel-consumption">
-          <div class="section-header">
-            <div>
-              <span class="badge badge-consumption">Consumo Real (Diário)</span>
-              <h2 id="consumption-heading">Registro de consumo por data</h2>
-            </div>
-            <div class="date-picker-group">
-              <label for="consumption-date">Data</label>
-              <input id="consumption-date" type="date">
-            </div>
-          </div>
-          <p class="muted">Alterar ou excluir o plano alimentar não modifica os registros históricos de consumo.</p>
-
-          <div id="daily-totals-card" class="totals-card totals-consumption"></div>
-
-          <form id="create-consumption-form" class="inline-form">
-            <label for="new-consumption-meal" class="sr-only">Nome da refeição consumida</label>
-            <input id="new-consumption-meal" type="text" required maxlength="120" placeholder="Refeição (ex.: Café da manhã, Almoço)">
-            <button type="submit" class="btn-consumption">Registrar refeição</button>
-          </form>
-
-          <div id="consumption-list" class="stack"></div>
-        </div>
-      </section>
-
-      <footer>Fonte nutricional: TACO, 4ª edição, NEPA/Unicamp (via brolesi/taco). Valores de referência por 100 g; nutrientes ausentes exibidos como N/D.</footer>
-    </main>
+    </div>
+    <dialog id="confirmation-dialog" aria-labelledby="confirmation-title" aria-describedby="confirmation-message">
+      <form id="confirmation-form"><h2 id="confirmation-title"></h2><p id="confirmation-message"></p>
+        <div id="confirmation-match-group" hidden><label for="confirmation-match-input" id="confirmation-match-label"></label><input id="confirmation-match-input" name="confirmationEmail" type="text" autocomplete="off" aria-describedby="confirmation-error"><p id="confirmation-error" class="confirmation-error" role="alert" hidden></p></div>
+        <div class="confirmation-actions"><button id="confirmation-cancel" type="button" class="btn-secondary">Cancelar</button><button id="confirmation-submit" type="submit" class="btn-danger">Confirmar exclusão</button></div>
+      </form>
+    </dialog>
     <script src="/js/taco-calculator.js" defer></script>
   </body>
 </html>
